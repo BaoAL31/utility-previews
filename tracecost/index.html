@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'self'; base-uri 'none'; form-action 'none'">
+<title>TraceCost Mini · AI cost per successful task</title>
+<meta name="description" content="Compare two AI models by cost per successful task, including failed attempts and cached tokens. Free browser calculator. No uploads.">
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f5f4ed;color:#123834;font:16px/1.5 system-ui,sans-serif}main{width:min(920px,92%);margin:4vh auto}nav,header,footer{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}nav{border-bottom:1px solid #bdc9bc;padding-bottom:16px}a{color:inherit;text-underline-offset:4px}nav b{letter-spacing:.12em;font-size:13px}h1{font-size:clamp(34px,5vw,56px);line-height:1.05;letter-spacing:-.055em;margin:30px 0 12px}p{margin:8px 0 18px}section{background:#123834;color:white;border-radius:18px;padding:20px 24px;margin:22px 0}section strong{font-size:clamp(21px,3vw,30px);color:#d4f595;display:block}fieldset{min-width:0;border:0;margin:0;padding:0}legend{font-weight:bold;font-size:20px;padding:0 0 10px}.card{padding:20px;border:1px solid #d2dacd;background:white;border-radius:16px}.pair,.inputs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.inputs{grid-template-columns:repeat(4,minmax(0,1fr))}label{font-size:14px;display:block}input,button{font:inherit;color:inherit;border:1px solid #afc0b5;background:white;padding:10px;border-radius:8px}input{width:100%;font-size:16px;margin-top:4px;font-variant-numeric:tabular-nums}button{cursor:pointer;padding:6px 12px}input:invalid{border-color:#b02a18}output{display:block;margin-top:16px;padding-top:12px;border-top:1px solid #d2dacd;font-weight:650;overflow-wrap:anywhere}footer{margin:22px 0}small{display:block;margin:14px 0}footer a{background:#d4f595;border-radius:8px;padding:10px 14px;font-weight:600}#detail{overflow-wrap:anywhere}@media(max-width:700px){.inputs{grid-template-columns:1fr 1fr}.models{grid-template-columns:1fr}.card{padding:14px}}
+</style></head><body><main>
+<nav><b>TRACECOST / MINI</b><a href="../">Pixels Mini ↗</a></nav>
+<h1>Which model costs less<br>per finished task?</h1>
+<p>Include failed attempts in the bill. Start with the fictional example below or enter your own rates. Nothing is uploaded.</p>
+<section aria-live="polite"><strong id="winner">Enter your workload</strong><div id="detail"></div></section>
+<form><div class="card"><fieldset><legend>Same workload for each model</legend><div class="inputs">
+<label>Attempts per model<input id="attempts" type="number" min="1" required value="100"></label>
+<label>Uncached input<input id="input" type="number" min="0" required value="50000"></label>
+<label>Cache reads<input id="cached" type="number" min="0" required value="10000"></label>
+<label>Output tokens<input id="output" type="number" min="0" required value="5000"></label>
+</div></fieldset> <small>Enter average tokens per attempt, including retries. Count cached input only once.</small></div>
+<header><h2>USD per million tokens</h2><button type="reset">Reset example</button></header>
+<div class="pair models" id="models"></div></form>
+<small>Successes are completed tasks out of the attempts above. Estimates assume identical token counts for both models and flat prices. Subscription credits, cache writes, taxes and other fees are excluded.</small>
+<footer><div><b>Have actual task logs?</b><br>TraceCost CLI reads JSONL locally and compares multiple rate cards.</div><a href="https://github.com/BaoAL31/utility-previews/issues/new?title=TraceCost%20CLI%20access">Request CLI access ↗</a></footer>
+<small>Requests open a public GitHub issue. Do not include private logs or account details.</small>
+<script src="estimate.js"></script><script src="ui.js"></script></main></body></html>

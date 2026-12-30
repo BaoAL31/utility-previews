@@ -6,7 +6,11 @@
 
 Convert a single JPG, PNG or WebP to JPEG or WebP. The full Chrome extension adds batch processing and a ZIP download. [Request batch access](https://github.com/BaoAL31/utility-previews/issues/new?title=Pixels%20batch%20preview).
 
-## TraceCost · CLI preview
+## TraceCost Mini · free calculator
+
+[Compare cost per successful task](https://baoal31.github.io/utility-previews/tracecost/). Enter two sets of model prices and success counts. All calculations happen in your browser. The sample prices are fictional.
+
+### TraceCost CLI preview
 
 What would the same AI workload cost at different model rates? TraceCost reads a JSONL task log and a local rate card. Failed attempts count toward spend. Example output using fictional rates:
 
@@ -31,4 +35,4 @@ local ok, reason = Crafting.craft(inventory, recipe)
 
 Tested in standalone Luau, not yet in Roblox Studio. [Request the kit](https://github.com/BaoAL31/utility-previews/issues/new?title=Stacks%20preview).
 
-Only Pixels Mini is distributed here. Requests are public GitHub issues: do not include personal details, private logs or images.
+Only the two Mini tools are distributed here. Requests are public GitHub issues: do not include personal details, private logs or images.
